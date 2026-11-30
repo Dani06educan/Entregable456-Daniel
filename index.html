@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <header class="game-header">
+        <div class="logo">
+            <h1>Mi RPG</h1>
+        </div>
+
+        <nav class="header-menu">
+            <button id="btn-ayuda">Ayuda</button>
+            <button id="btn-tienda">Tienda</button>
+            <button id="btn-personaje">Personaje</button>
+        </nav>
+
+    </header>
+    <main>
+
+        <!-- CREACIÓN DEL PERSONAJE -->
+        <section id="create-view">
+            <h2>Create your character</h2>
+            <form id="character-form">
+                <!-- Formulario -->
+            </form>
+        </section>
+
+
+        <!-- TIENDA -->
+        <section id="shop-view" hidden>
+
+            <h2>Shop</h2>
+
+            <!-- Catálogo -->
+            <div id="shop-container"></div>
+
+            <!-- Misiones -->
+            <section id="missions-section">
+                <h3>Missions</h3>
+                <div id="missions-container"></div>
+            </section>
+
+            <!-- Historial -->
+            <section id="history-section">
+                <h3>History</h3>
+                <div id="history-container"></div>
+            </section>
+
+        </section>
+
+
+        <!-- PERFIL -->
+        <section id="profile-view" hidden>
+
+            <h2>Character Profile</h2>
+
+            <!-- Datos del personaje -->
+            <div id="player-info"></div>
+
+            <!-- Inventario -->
+            <section id="inventory-section">
+                <h3>Inventory</h3>
+                <div id="inventory-container"></div>
+            </section>
+
+            <button id="btn-character-sheet">
+                Character Sheet
+            </button>
+
+        </section>
+
+
+        <!-- AYUDA -->
+        <section id="help-view" hidden>
+
+            <h2>Help</h2>
+            <p>Game instructions...</p>
+
+            <button id="btn-back">Back</button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p id="browser-language"></p>
+    </footer>
+
+    <script type="module" src="js/script.js"></script>
+
+</body>
+</body>
+
+</html>
