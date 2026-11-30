@@ -14,9 +14,9 @@
         </div>
 
         <nav class="header-menu">
-            <button id="btn-ayuda">Ayuda</button>
-            <button id="btn-tienda">Tienda</button>
-            <button id="btn-personaje">Personaje</button>
+            <button id="shop-button">Tienda</button>
+            <button id="user-button">Personaje</button>
+            <button id="help-button">Ayuda</button>
         </nav>
 
     </header>
@@ -24,9 +24,27 @@
 
         <!-- CREACIÓN DEL PERSONAJE -->
         <section id="create-view">
-            <h2>Create your character</h2>
+            <h2>Crea tu personaje</h2>
+            <!-- Formulario -->
             <form id="character-form">
-                <!-- Formulario -->
+                <label for="user-name">Nombre:</label>
+                <input type="text" id="user-name" required minlength="3">
+                <br>
+                <label for="user-code">Codigo aventurero:</label>
+                <input type="text" id="user-code" required>
+                <br>
+                <label for="user-age">Edad:</label>
+                <input type="number" id="user-age" required>
+                <br>
+                
+                <fieldset>
+                    <legend>Elige tu clase:</legend>
+                    <input type="radio" name="class" value="warrior">Guerrero
+                    <input type="radio" name="class" value="magic">Mago
+                    <input type="radio" name="class" value="archer">Arquero
+                </fieldset>
+                <br>
+                <button type="button" id="create-button">CREAR</button>
             </form>
         </section>
 
@@ -34,21 +52,39 @@
         <!-- TIENDA -->
         <section id="shop-view" hidden>
 
-            <h2>Shop</h2>
+            <h2>Tienda</h2>
+            <input id="search-input" type="text" placeholder="Search items">
+
+            <select id="category-filter">
+                <option value="all">Todo</option>
+                <option value="weapon">Armas</option>
+                <option value="armor">Armadura</option>
+                <option value="potion">Pociones</option>
+            </select>
 
             <!-- Catálogo -->
-            <div id="shop-container"></div>
+            <h4>Objetos:</h4>
+
+            <div id="shop-container">
+                <!--Aqui se nos muestra la lista de los diferetnes objetos, que se imprimiran de un arra de objetos de la clase item-->
+            </div>
 
             <!-- Misiones -->
             <section id="missions-section">
                 <h3>Missions</h3>
-                <div id="missions-container"></div>
+                <button type="button" id="new-mission-button">Nueva mision</button>
+                <div id="missions-container">
+                    <!--Lo mismo que hicimos arriba pero con misiones-->
+                </div>
             </section>
 
             <!-- Historial -->
             <section id="history-section">
                 <h3>History</h3>
-                <div id="history-container"></div>
+                <div id="history-container">
+                    <!--Lo mismo que hicimos arriba pero con el historial-->
+                </div>
+                <button type="button" id="delete-history-button">Borrar historial</button>
             </section>
 
         </section>
@@ -57,8 +93,9 @@
         <!-- PERFIL -->
         <section id="profile-view" hidden>
 
-            <h2>Character Profile</h2>
+            <h2>Perfil del personaje</h2>
 
+            <h3>Datos del personaje</h3>
             <!-- Datos del personaje -->
             <div id="player-info"></div>
 
@@ -68,9 +105,7 @@
                 <div id="inventory-container"></div>
             </section>
 
-            <button id="btn-character-sheet">
-                Character Sheet
-            </button>
+            <button id="character-sheet-button">Hoja del personaje</button>
 
         </section>
 
@@ -93,7 +128,6 @@
 
     <script type="module" src="js/script.js"></script>
 
-</body>
 </body>
 
 </html>
