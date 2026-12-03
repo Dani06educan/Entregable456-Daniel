@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="scriptEntregable.js" defer></script>
 </head>
 
 <body>
@@ -14,16 +15,16 @@
         </div>
 
         <nav class="header-menu">
-            <button id="shop-button">Tienda</button>
-            <button id="user-button">Personaje</button>
-            <button id="help-button">Ayuda</button>
+            <button class="menu shop" id="shop-button">Tienda</button>
+            <button class="menu user" id="user-button">Personaje</button>
+            <button class="menu help" id="help-button">Ayuda</button>
         </nav>
 
     </header>
     <main>
 
         <!-- CREACIÓN DEL PERSONAJE -->
-        <section id="create-view">
+        <section class="view" id="create-view">
             <h2>Crea tu personaje</h2>
             <!-- Formulario -->
             <form id="character-form">
@@ -36,9 +37,8 @@
                 <label for="user-age">Edad:</label>
                 <input type="number" id="user-age" required>
                 <br>
-                
+
                 <fieldset>
-                    <legend>Elige tu clase:</legend>
                     <input type="radio" name="class" value="warrior">Guerrero
                     <input type="radio" name="class" value="magic">Mago
                     <input type="radio" name="class" value="archer">Arquero
@@ -50,7 +50,7 @@
 
 
         <!-- TIENDA -->
-        <section id="shop-view" hidden>
+        <section class="view" id="shop-view" hidden>
 
             <h2>Tienda</h2>
             <input id="search-input" type="text" placeholder="Search items">
@@ -91,7 +91,7 @@
 
 
         <!-- PERFIL -->
-        <section id="profile-view" hidden>
+        <section class="view" id="profile-view" hidden>
 
             <h2>Perfil del personaje</h2>
 
@@ -106,12 +106,13 @@
             </section>
 
             <button id="character-sheet-button">Hoja del personaje</button>
+            <button style="color: red; background-color: rgb(185, 120, 120);" id="logout">CERRAR SESION</button>
 
         </section>
 
 
         <!-- AYUDA -->
-        <section id="help-view" hidden>
+        <section class="view" id="help-view" hidden>
 
             <h2>Help</h2>
             <p>Game instructions...</p>
