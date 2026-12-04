@@ -1,5 +1,5 @@
-export class User{
-    constructor(name,code,age,playerClass){
+export class User {
+    constructor(name, code, age, playerClass) {
         this.name = name;
         this.code = code;
         this.age = age;
@@ -7,32 +7,42 @@ export class User{
         this.gold = 500;
         this.inventory = [];
         this.missionsCompleted = 0;
-        this.createdAt = new Date();        
+        this.createdAt = new Date();
     }
     doTask(goldTask) {
-        if(goldTask <= this.gold){
+        if (goldTask <= this.gold) {
             this.gold -= goldTask;
             return true;
-        }else{
+        } else {
             return false;
         }
     }
-    buyItem(item){
-        if(item.price <=this.gold){
+    buyItem(item) {
+        if (item.price <= this.gold) {
             this.gold -= item.price;
             this.inventory = [...item];
             return true;
-        }else{
+        } else {
             return false;
         }
     }
-    addGold(amountGold){
-        this.gold += amountGold; 
+    sellItem(id) {
+        const foundItem = this.inventory.findIndex(item => item.id === id);
+        if (foundItem === -1) {
+            return undefined;
+        } else {
+            this.gold += this.inventory[foundItem].halfPrice();
+            return this.inventory.splice(foundItem, 1);
+        }
+
     }
-    inventoryPrice(){
-        return this.inventory.reduce((acc,item)=> acc + item.price,0);
+    addGold(amountGold) {
+        this.gold += amountGold;
     }
-    mostrarUsuario(){
+    inventoryPrice() {
+        return this.inventory.reduce((acc, item) => acc + item.halfPrice(), 0);
+    }
+    mostrarUsuario() {
         console.log(`Nombre: ${this.name} | Codigo: ${this.code} | Edad: ${this.age} | Clase: ${this.playerClass}`);
     }
 }
