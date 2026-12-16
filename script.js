@@ -12,10 +12,7 @@ function saveUser() {
 function saveRecord() {
     localStorage.setItem("dataRecord", JSON.stringify(record));
 }
-/*Me he dado cuenta de que esta manera de cargar al usuario no es la correcta ya que iniciaba un
-usuario nuevo con los argumentos que le pasaba del local storage, pero los valores que iniciaba en el
-constuctor se ponian por defecto.Encontre esta solucion que por el momento me funciona.
-*/
+
 function loadPlayer() {
     const playerData = JSON.parse(localStorage.getItem("dataUser"));
     user = new User(
@@ -53,9 +50,6 @@ const buttonsMenu = document.querySelectorAll('.header-menu button');
 const sectionView = document.querySelectorAll('.view');
 const logout = document.getElementById('logout');
 
-//Esta es una primera idea de como va a funcionar la navegacion
-//Faltan detallar bastantes cosas, pero es la idea genereal
-//La logica en showView se repite bastante y la veo poco optima, asi que tratare de mejorarla, pero por ahora cumple su funcion
 function showView(menu) {
     let header;
     if (menu === "login") {
@@ -266,7 +260,7 @@ function drawList(draw, element, action) {
                     const recordSell = new Record(`Has vendido el objeto: ${item.name}`, "Negativo");
                     record.push(recordSell);
                     saveRecord();
-                    showRecord();
+                    playerData();
                 }
             });
         } else {
@@ -371,6 +365,31 @@ btnDeletRecord.addEventListener('click', () => {
     record = [];
     showRecord();
 
+});
+const serchInput = document.getElementById('search-input');
+
+serchInput.addEventListener('input', () => {
+    const list = document.getElementById('shop-list');
+    list.replaceChildren();
+    const text = serchInput.value;
+    const serch = itemsData.filter(item => item.name.toLowerCase().startsWith(text.toLowerCase()));
+    drawList(list, serch, "buy");
+    console.log(serch);
+
+});
+
+const categoryInput = document.getElementById('category-filter');
+categoryInput.addEventListener('change', () => {
+    const list = document.getElementById('shop-list');
+    list.replaceChildren();
+    const value = categoryInput.value;
+    let serch;
+    if(value === "todo"){
+        serch = itemsData;
+    }else{
+        serch = itemsData.filter(item => item.category === value.toLowerCase());
+    }
+    drawList(list, serch, "buy");
 });
 
 
