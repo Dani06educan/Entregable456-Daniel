@@ -1,5 +1,8 @@
 import { User } from "./User.js";
 import { Items } from "./Items.js";
+import { itemsData } from "./data.js";
+import { missionsData } from "./data.js";
+
 let user = null;
 
 function saveUser() {
@@ -10,16 +13,27 @@ usuario nuevo con los argumentos que le pasaba del local storage, pero los valor
 constuctor se ponian por defecto.Encontre esta solucion que por el momento me funciona.
 */
 function loadPlayer() {
-    const data = localStorage.getItem("dataUser");
-    if (data === null) {
-        user = null;
-        return;
-    }
-    const parsed = JSON.parse(data);
-    user = Object.assign(
-        new User(parsed.name, parsed.code, parsed.age, parsed.playerClass),
-        parsed
+    const playerData = JSON.parse(localStorage.getItem("dataUser"));
+    //console.log(playerData);
+    user = new User(
+        playerData.name,
+        playerData.code,
+        playerData.age,
+        playerData.playerClass
     );
+    user.gold = playerData.gold;
+    user.missionsCompleted = playerData.missionsCompleted;
+    user.inventory = playerData.inventory.map(i => {
+        return new Items(
+            i.id,
+            i.name,
+            i.category,
+            i.price,
+            i.description,
+            i.img
+        );
+    });
+    user.createdAt = playerData.createdAt;
 }
 
 
@@ -42,13 +56,12 @@ function showView(menu) {
         buttonsMenu.forEach(button => {
             button.hidden = false;
         });
+        showShop();
     } else if (menu === "user") {
         header = sectionView[2];
         buttonsMenu.forEach(button => {
             button.hidden = false;
         });
-        //Lo de los items es de ejemplo por ahora
-        añadirItems();
         playerData();
         showInventory();
 
@@ -182,6 +195,7 @@ function playerData() {
 
 
 function showInventory() {
+    console.log(user.inventory);
     const inventory = document.getElementById('inventory-list');
     inventory.replaceChildren();
 
@@ -191,50 +205,100 @@ function showInventory() {
         inventory.append(empty);
         console.log(user.inventory);
     } else {
-        //Esto igual lo podemos hacer en una funcion que se pueda reutilizar para la tienda
-        //Pero por ahora se queda asi
-        user.inventory.forEach(item => {
-            const li = document.createElement('li');
+        drawList(inventory, user.inventory, "sell");
+    }
+}
+function showShop() {
+    const list = document.getElementById('shop-list');
+    list.innerHTML = "";
+    drawList(list, itemsData, "buy");
 
-            const name = document.createElement('h3');
-            name.textContent = item.name;
+}
 
-            const desc = document.createElement('p');
-            desc.textContent = item.description;
+function drawList(draw, element, action) {
+    element.forEach(item => {
+        const li = document.createElement('li');
 
-            const price = document.createElement('p');
+        const name = document.createElement('h3');
+        name.textContent = item.name;
+
+        const desc = document.createElement('p');
+        desc.textContent = item.description;
+
+        let price = "";
+
+        if (action === "sell") {
+            price = document.createElement('p');
             price.textContent = `Precio de venta: ${item.halfPrice()}€`;
+        } else {
+            price = document.createElement('p');
+            price.textContent = `Comprar: ${item.price}€`;
+        }
 
-            const img = document.createElement('img');
-            img.src = item.img;
 
-            const sellBtn = document.createElement('button');
-            sellBtn.textContent = "Vender";
-            sellBtn.addEventListener('click', () => {
-                confirm('Estas seguro de que quieres vender este objeto');
-                if (!confirm) {
+        const img = document.createElement('img');
+        img.src = item.img;
+
+        const btn = document.createElement('button');
+        let accept;
+        if (action === "sell") {
+            btn.textContent = "Vender";
+            btn.addEventListener('click', () => {
+                accept = confirm('Estas seguro de que quieres vender este objeto');
+                if (!accept) {
                     return;
                 } else {
                     user.sellItem(item.id);
                     li.innerHTML = "";
-                }  
+                    saveUser();
+                }
             });
-
-            inventory.append(li);
-            li.append(img, name, desc, price, sellBtn);
-        });
-    }
+        } else {
+            btn.textContent = "Comprar";
+            btn.addEventListener('click', () => {
+                if (user.gold >= item.price) {
+                    accept = confirm(`Estas seguro de que quieres comprar el objeto: ${item.name}`);
+                    if (!accept) {
+                        return;
+                    } else {
+                        user.buyItem(item);
+                        saveUser();
+                    }
+                } else {
+                    alert("No dispones del oro suficiente para comprar el objeto");
+                    return;
+                }
+            });
+        }
+        li.append(img, name, desc, price, btn);
+        draw.append(li);
+    });
 }
-//Funcion de ejemplo por ahora
-function añadirItems() {
-    const i1 = new Items(1, 'Martillo', 'Guerrero', 30, 'Arma corta y poderosa', './img/02_hacha.png');
-    const i2 = new Items(2, 'Arco', 'Arquero', 20, 'Distancias largas', './img/03_arco.png');
-    const i3 = new Items(3, 'Espada', 'Mago', 40, 'Arma versatil y potente', './img/05_espada.png');
-    const i4 = new Items(4, 'Ballesta', 'Arquero', 15, 'Distancias medias y largas', './img/02_hacha.png');
-    user.inventory = [i1, i2, i3, i4];
-    saveUser();
-}
+function showMissions(mission) {
+    const misionsList = document.getElementById('missions-container');
+    const h3 = document.createElement('h3');
+    h3.textContent = mission.title;
+    const p = document.createElement('p');
+    p.textContent = mission.description;
+    const p2 = document.createElement('p');
+    p2.textContent = `Recompensa: s${mission.minReward}€ - ${mission.maxReward}€`;
+    const p3 = document.createElement('p');
+    p3.textContent = `Nivel de dificultad: ${mission.leve}`;
+    const p4 = document.createElement('p');
+    p4.textContent = `Probabilidad de exito: ${mission.succes}%`;
+    const btn = document.createElement('button');
+    misionsList.append(h3,p,p2,p3,p4,btn);
+    btn.textContent = 'Hacer mision';
+    btn.addEventListener('click', ()=>{
+        const missionReward = mission.doMission();
+        if(missionReward!== null){
+            user.missionsCompleted++;
+            user.addGold(missionReward);
+        }else{
 
+        }
+    });
+}
 
 loadPlayer();
 if (user !== null) {

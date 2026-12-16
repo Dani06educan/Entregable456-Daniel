@@ -20,7 +20,7 @@ export class User {
     buyItem(item) {
         if (item.price <= this.gold) {
             this.gold -= item.price;
-            this.inventory = [...item];
+            this.inventory.push(item);
             return true;
         } else {
             return false;
