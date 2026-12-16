@@ -128,7 +128,7 @@ export const missionsData = [
         "Un grupo de lobos está atacando a los comerciantes de la aldea. Elimina algunos para proteger el camino.",
         30,
         60,
-        1,
+        'Fácil',
         90
     ),
 
@@ -137,7 +137,7 @@ export const missionsData = [
         "El boticario necesita hierbas medicinales para preparar nuevas pociones. Reúne las plantas necesarias en el bosque.",
         40,
         70,
-        1,
+        'Fácil',
         95
     ),
 
@@ -147,7 +147,7 @@ export const missionsData = [
         "Una cueva cercana está infestada de criaturas peligrosas. Entra y acaba con ellas antes de que se expandan.",
         80,
         140,
-        2,
+        'Medio',
         70
     ),
 
@@ -156,7 +156,7 @@ export const missionsData = [
         "Un mercader necesita atravesar un bosque lleno de bandidos. Protégelo durante todo el viaje.",
         90,
         150,
-        2,
+        'Medio',
         75
     ),
 
@@ -166,7 +166,7 @@ export const missionsData = [
         "Un enorme ogro está aterrorizando a los habitantes de una aldea. Encuéntralo y derrota a la bestia.",
         180,
         280,
-        3,
+        'Difícil',
         45
     ),
 
@@ -175,7 +175,7 @@ export const missionsData = [
         "Adéntrate en unas ruinas olvidadas, supera sus peligros y recupera un antiguo tesoro.",
         220,
         350,
-        3,
+        'Difícil',
         35
     )
 ];

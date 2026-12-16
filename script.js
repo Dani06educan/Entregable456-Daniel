@@ -57,6 +57,7 @@ function showView(menu) {
             button.hidden = false;
         });
         showShop();
+        showMission(missionsData[0]);
     } else if (menu === "user") {
         header = sectionView[2];
         buttonsMenu.forEach(button => {
@@ -274,31 +275,46 @@ function drawList(draw, element, action) {
         draw.append(li);
     });
 }
-function showMissions(mission) {
+
+const newMissionBtn = document.getElementById('new-mission-button');
+newMissionBtn.addEventListener('click',()=>{
+    const randomNumber = Math.floor(Math.random() * 5) + 0;
+    const mission = missionsData[randomNumber];
+    showMission(mission);
+});
+
+function showMission(mission) {
     const misionsList = document.getElementById('missions-container');
+    misionsList.replaceChildren();
+    let result = document.getElementById('mission-result');
     const h3 = document.createElement('h3');
     h3.textContent = mission.title;
     const p = document.createElement('p');
     p.textContent = mission.description;
     const p2 = document.createElement('p');
-    p2.textContent = `Recompensa: s${mission.minReward}€ - ${mission.maxReward}€`;
+    p2.textContent = `Recompensa: ${mission.minReward}€ - ${mission.maxReward}€`;
     const p3 = document.createElement('p');
-    p3.textContent = `Nivel de dificultad: ${mission.leve}`;
+    p3.textContent = `Nivel de dificultad: ${mission.level}`;
     const p4 = document.createElement('p');
-    p4.textContent = `Probabilidad de exito: ${mission.succes}%`;
+    p4.textContent = `Probabilidad de exito: ${mission.success}%`;
     const btn = document.createElement('button');
-    misionsList.append(h3,p,p2,p3,p4,btn);
     btn.textContent = 'Hacer mision';
+    btn.disabled = false;
     btn.addEventListener('click', ()=>{
         const missionReward = mission.doMission();
         if(missionReward!== null){
+            btn.disabled = true;
+            result.textContent = 'Mision completada con exito!! HAS GANADO '+missionReward+'€';
             user.missionsCompleted++;
             user.addGold(missionReward);
+            saveUser();
         }else{
-
+            result.textContent = 'No has podido completar la mision :(';
         }
     });
+    misionsList.append(h3,p,p2,p3,p4,btn);
 }
+
 
 loadPlayer();
 if (user !== null) {
