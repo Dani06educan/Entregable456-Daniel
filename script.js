@@ -2,11 +2,15 @@ import { User } from "./User.js";
 import { Items } from "./Items.js";
 import { itemsData } from "./data.js";
 import { missionsData } from "./data.js";
+import { Record } from "./Record.js";
 
 let user = null;
-
+let record = [];
 function saveUser() {
     localStorage.setItem("dataUser", JSON.stringify(user));
+}
+function saveRecord() {
+    localStorage.setItem("dataRecord", JSON.stringify(record));
 }
 /*Me he dado cuenta de que esta manera de cargar al usuario no es la correcta ya que iniciaba un
 usuario nuevo con los argumentos que le pasaba del local storage, pero los valores que iniciaba en el
@@ -14,7 +18,6 @@ constuctor se ponian por defecto.Encontre esta solucion que por el momento me fu
 */
 function loadPlayer() {
     const playerData = JSON.parse(localStorage.getItem("dataUser"));
-    //console.log(playerData);
     user = new User(
         playerData.name,
         playerData.code,
@@ -34,6 +37,15 @@ function loadPlayer() {
         );
     });
     user.createdAt = playerData.createdAt;
+}
+function loadRecord() {
+    const recordData = JSON.parse(localStorage.getItem("dataRecord")) || [];
+
+    record = recordData.map(r => {
+        const newRecord = new Record(r.content, r.type);
+        newRecord.createdAt = new Date(r.createdAt);
+        return newRecord;
+    });
 }
 
 
@@ -58,6 +70,7 @@ function showView(menu) {
         });
         showShop();
         showMission(missionsData[0]);
+        showRecord();
     } else if (menu === "user") {
         header = sectionView[2];
         buttonsMenu.forEach(button => {
@@ -190,13 +203,12 @@ function playerData() {
     playerInfo.append(missionsCompleted);
 
     const creationDate = document.createElement('p');
-    creationDate.textContent = `Fecha de creacion: ${user.createdAt}`;
+    creationDate.textContent = `Fecha de creacion: ${user.formattedDate()}`;
     playerInfo.append(creationDate);
 }
 
 
 function showInventory() {
-    console.log(user.inventory);
     const inventory = document.getElementById('inventory-list');
     inventory.replaceChildren();
 
@@ -204,7 +216,6 @@ function showInventory() {
         const empty = document.createElement('p');
         empty.textContent = "Todavia no has comprado ningun item";
         inventory.append(empty);
-        console.log(user.inventory);
     } else {
         drawList(inventory, user.inventory, "sell");
     }
@@ -252,6 +263,10 @@ function drawList(draw, element, action) {
                     user.sellItem(item.id);
                     li.innerHTML = "";
                     saveUser();
+                    const recordSell = new Record(`Has vendido el objeto: ${item.name}`, "Negativo");
+                    record.push(recordSell);
+                    saveRecord();
+                    showRecord();
                 }
             });
         } else {
@@ -264,6 +279,10 @@ function drawList(draw, element, action) {
                     } else {
                         user.buyItem(item);
                         saveUser();
+                        const recordBuy = new Record(`Has comprado el objeto: ${item.name}`, "Positivo");
+                        record.push(recordBuy);
+                        saveRecord();
+                        showRecord();
                     }
                 } else {
                     alert("No dispones del oro suficiente para comprar el objeto");
@@ -277,9 +296,11 @@ function drawList(draw, element, action) {
 }
 
 const newMissionBtn = document.getElementById('new-mission-button');
-newMissionBtn.addEventListener('click',()=>{
+newMissionBtn.addEventListener('click', () => {
     const randomNumber = Math.floor(Math.random() * 5) + 0;
     const mission = missionsData[randomNumber];
+    const result = document.getElementById('mission-result');
+    result.textContent = "";
     showMission(mission);
 });
 
@@ -300,23 +321,61 @@ function showMission(mission) {
     const btn = document.createElement('button');
     btn.textContent = 'Hacer mision';
     btn.disabled = false;
-    btn.addEventListener('click', ()=>{
+    btn.addEventListener('click', () => {
         const missionReward = mission.doMission();
-        if(missionReward!== null){
+        if (missionReward !== null) {
             btn.disabled = true;
-            result.textContent = 'Mision completada con exito!! HAS GANADO '+missionReward+'€';
+            result.textContent = 'Mision completada con exito!! HAS GANADO ' + missionReward + '€';
+            const recordSuccess = new Record(`Has completado la misión: ${mission.title}`, "Positivo");
+            record.push(recordSuccess);
+            saveRecord();
+            showRecord();
             user.missionsCompleted++;
             user.addGold(missionReward);
             saveUser();
-        }else{
+        } else {
             result.textContent = 'No has podido completar la mision :(';
+            const recordFail = new Record(`Has fallado la misión: ${mission.title}`, "Negativo");
+            record.push(recordFail);
+            saveRecord();
+            showRecord();
+
         }
     });
-    misionsList.append(h3,p,p2,p3,p4,btn);
+    misionsList.append(h3, p, p2, p3, p4, btn);
 }
+
+function showRecord() {
+    const recordList = document.getElementById('history-container');
+    recordList.replaceChildren();
+    if (record.length <= 0) {
+        const empty = document.createElement('p');
+        empty.textContent = "El historial esta vacio";
+        recordList.append(empty);
+    } else {
+        const recordOrder = record.toSorted((a, b) => b.createdAt - a.createdAt);
+        recordOrder.forEach(rec => {
+            const li = document.createElement('li');
+            const p = document.createElement('p');
+            p.textContent = rec.content;
+            const p2 = document.createElement('p');
+            p2.textContent = rec.formattedDate();
+            li.append(p, p2);
+            recordList.append(li);
+        });
+    }
+}
+const btnDeletRecord = document.getElementById('delete-history-button');
+btnDeletRecord.addEventListener('click', () => {
+    localStorage.removeItem("dataRecord");
+    record = [];
+    showRecord();
+
+});
 
 
 loadPlayer();
+loadRecord();
 if (user !== null) {
     showView("shop");
 } else {
