@@ -128,12 +128,12 @@ form.addEventListener("submit", (event) => {
     } else {
         errorName.textContent = "";
     }
-    /*  if (!codePattern.test(codeInput.value)) {
+    if (!codePattern.test(codeInput.value)) {
         errorCode.textContent = "Codigo incorrecto(ADV- tres numeros y una letra minuscula)";
         contErrors++;
     } else {
         errorCode.textContent = "";
-    }  */
+    }
     if (ageInput.value < 18 || ageInput.value > 99 || ageInput.value === null) {
         errorAge.textContent = "Edad incorrecta(Tiene que estar entre 18 y 99)";
         contErrors++;
@@ -163,6 +163,18 @@ form.addEventListener("submit", (event) => {
 function playerData() {
     const playerInfo = document.getElementById('player-info');
     playerInfo.replaceChildren();
+    let img;
+    if (user.playerClass === 'guerrero') {
+        img = document.createElement('img');
+        img.src = './img/guerrero.png';
+    } else if (user.playerClass === 'mago') {
+        img = document.createElement('img');
+        img.src = './img/mago.png';
+    } else if (user.playerClass == 'arquero') {
+        img = document.createElement('img');
+        img.src = './img/arquero.png';
+    }
+    playerInfo.append(img);
 
     const name = document.createElement('p');
     name.textContent = `Nombre: ${user.name}`;
@@ -213,6 +225,9 @@ function showInventory() {
     } else {
         drawList(inventory, user.inventory, "sell");
     }
+    const valueInventory = document.getElementById('inventory-value');
+    valueInventory.replaceChildren();
+    valueInventory.textContent = `El precio de venta del inventario es de ${user.inventoryPrice()}€`;
 }
 function showShop() {
     const list = document.getElementById('shop-list');
@@ -261,6 +276,9 @@ function drawList(draw, element, action) {
                     record.push(recordSell);
                     saveRecord();
                     playerData();
+                    const valueInventory = document.getElementById('inventory-value');
+                    valueInventory.replaceChildren();
+                    valueInventory.textContent = `El precio de venta del inventario es de ${user.inventoryPrice()}€`;
                 }
             });
         } else {
@@ -373,9 +391,13 @@ serchInput.addEventListener('input', () => {
     list.replaceChildren();
     const text = serchInput.value;
     const serch = itemsData.filter(item => item.name.toLowerCase().startsWith(text.toLowerCase()));
-    drawList(list, serch, "buy");
-    console.log(serch);
-
+    if (serch.length === 0) {
+        const p = document.createElement('p');
+        p.textContent = "No se ha encontrado el item en la tienda";
+        list.append(p);
+    } else {
+        drawList(list, serch, "buy");
+    }
 });
 
 const categoryInput = document.getElementById('category-filter');
@@ -384,12 +406,27 @@ categoryInput.addEventListener('change', () => {
     list.replaceChildren();
     const value = categoryInput.value;
     let serch;
-    if(value === "todo"){
+    if (value === "todo") {
         serch = itemsData;
-    }else{
+    } else {
         serch = itemsData.filter(item => item.category === value.toLowerCase());
     }
     drawList(list, serch, "buy");
+});
+const characterSheet = document.getElementById('character-sheet-button');
+const width = 800;
+const height = 600;
+const left = (screen.width - width) / 2;
+const top = (screen.height - height) / 2;
+
+
+characterSheet.addEventListener('click', () => {
+    saveUser();
+    window.open(
+        'characterSheet.html',
+        '_blank',
+        `width=${width},height=${height},left=${left},top=${top}`
+    );
 });
 
 

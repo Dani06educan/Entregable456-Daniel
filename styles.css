@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap');
+
+:root {
+    --noche: #0e1220;
+    --panel: #171d31;
+    --borde: #313a5c;
+    --oro: #e3a32f;
+    --oro-oscuro: #8a5a14;
+    --acero: #c9d1de;
+    --peligro: #ff7b72;
+    --titulos: 'Pixelify Sans', monospace;
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Imprescindible: sin esto, los display:flex/grid anularían el atributo hidden */
+[hidden] { display: none !important; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--noche);
+    color: var(--acero);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, button {
+    font-family: var(--titulos);
+}
+
+h1, h2, h3, h4 { color: var(--oro); line-height: 1.2; }
+h2 { font-size: 2rem; }
+
+/* ---------- Cabecera y pie ---------- */
+.game-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: var(--panel);
+    border-bottom: 4px solid var(--oro-oscuro);
+}
+
+.logo h1 { font-size: 2.2rem; text-shadow: 3px 3px 0 #000; }
+.header-menu { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+main {
+    flex: 1;
+    width: min(1100px, 100% - 2rem);
+    margin: 2rem auto;
+}
+
+footer {
+    padding: 1rem;
+    text-align: center;
+    font-size: .85rem;
+    opacity: .6;
+}
+
+/* ---------- Botones y campos ---------- */
+button {
+    padding: .55rem 1.1rem;
+    font-size: 1rem;
+    color: #1b1204;
+    background: var(--oro);
+    border: 2px solid #000;
+    box-shadow: inset 0 -4px 0 var(--oro-oscuro);
+    cursor: pointer;
+}
+
+button:hover { filter: brightness(1.15); }
+button:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 var(--oro-oscuro); }
+button:disabled { filter: grayscale(1); opacity: .5; cursor: not-allowed; transform: none; }
+
+input[type="text"],
+input[type="number"],
+select {
+    padding: .6rem .8rem;
+    font: inherit;
+    color: var(--acero);
+    background: var(--noche);
+    border: 2px solid var(--borde);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--acero);
+    outline-offset: 2px;
+}
+
+/* ---------- Paneles con marco dorado ---------- */
+#character-form,
+#missions-section,
+#history-section,
+#player-info,
+#inventory-section,
+#help-view {
+    padding: 1.5rem;
+    background: var(--panel);
+    border: 3px solid var(--oro-oscuro);
+    box-shadow: 0 0 0 3px #000, inset 0 0 0 3px var(--noche);
+}
+
+/* ---------- Crear personaje ---------- */
+#create-view {
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#create-view h2 { margin-bottom: 1.5rem; }
+#character-form { text-align: left; }
+#character-form br { display: none; }
+
+#character-form label[for] { display: block; margin-bottom: .3rem; }
+
+#character-form input[type="text"],
+#character-form input[type="number"] { width: 100%; }
+
+#name-error, #code-error, #age-error, #class-error {
+    display: block;
+    min-height: 1.5rem;
+    margin-bottom: .5rem;
+    font-size: .85rem;
+    color: var(--peligro) !important; /* gana al style="color: red" del HTML */
+}
+
+fieldset {
+    padding: .8rem;
+    border: 2px solid var(--borde);
+}
+
+input[type="radio"] {
+    margin: 0 .4rem 0 1.2rem;
+    accent-color: var(--oro);
+}
+
+#create-button { width: 100%; font-size: 1.3rem; }
+
+/* ---------- Tienda ---------- */
+#shop-view {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+
+#shop-view h2,
+#shop-view h4,
+#shop-list { grid-column: 1 / -1; }
+
+#category-filter { justify-self: start; }
+#shop-view h4 { font-size: 1.3rem; }
+
+/* Tarjetas (tienda e inventario, generadas por drawList) */
+#shop-list,
+#inventory-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.25rem;
+    list-style: none;
+}
+
+#shop-list li,
+#inventory-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+    padding: 1rem;
+    text-align: center;
+    background: var(--noche);
+    border: 3px solid var(--borde);
+}
+
+#shop-list li:hover,
+#inventory-list li:hover { border-color: var(--oro); }
+
+/* Al vender, el JS vacía el li: así no queda un hueco */
+#inventory-list li:empty { display: none; }
+
+#shop-list img,
+#inventory-list img {
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+/* El precio es el último párrafo de cada tarjeta */
+li p:last-of-type { color: var(--oro); font-weight: 700; }
+
+li button { width: 100%; margin-top: auto; }
+
+/* Mensajes de lista vacía */
+#shop-list > p,
+#inventory-list > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* ---------- Misiones ---------- */
+#missions-container h3 { margin: 1rem 0 .5rem; color: var(--acero); }
+#missions-container button { margin-top: 1rem; }
+#mission-result { min-height: 1.5rem; margin: 1rem 0; font-weight: 700; }
+#new-mission-button { background: var(--acero); box-shadow: inset 0 -4px 0 #6d778c; }
+
+/* ---------- Historial ---------- */
+#history-container {
+    max-height: 320px;
+    overflow-y: auto;
+    margin: 1rem 0;
+    list-style: none;
+}
+
+#history-container li {
+    padding: .6rem 0;
+    border-bottom: 2px dashed var(--borde);
+}
+
+#history-container li p:last-of-type {
+    color: inherit;
+    font-weight: 400;
+    font-size: .8rem;
+    opacity: .6;
+}
+
+/* ---------- Perfil ---------- */
+#profile-view h2 { margin-bottom: 1rem; }
+#profile-view > h3 { margin-bottom: .75rem; }
+
+#player-info {
+    display: grid;
+    grid-template-columns: 260px repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+#player-info img {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: center;
+    width: 100%;
+    image-rendering: pixelated;
+}
+
+#player-info p {
+    align-content: center;
+    padding: .6rem .8rem;
+    background: var(--noche);
+    border-left: 4px solid var(--oro);
+}
+
+@media (max-width: 700px) {
+    #player-info { grid-template-columns: minmax(0, 1fr); }
+    #player-info img {
+        grid-row: auto;
+        max-width: 220px;
+        justify-self: center;
+    }
+}
+
+#inventory-section { margin: 1.5rem 0; }
+#inventory-section h3 { margin-bottom: 1rem; }
+
+#character-sheet-button { margin: 0 .75rem .75rem 0; }
+
+#logout {
+    color: #fff !important;
+    background-color: #a83b3b !important;
+    box-shadow: inset 0 -4px 0 #6b2020;
+}
+
+/* ---------- Ayuda ---------- */
+#help-view p { margin: 1rem 0 1.5rem; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 700px) {
+    .game-header { justify-content: center; padding: 1rem; }
+    #shop-view { grid-template-columns: minmax(0, 1fr); }
+    #category-filter { justify-self: stretch; }
+}
