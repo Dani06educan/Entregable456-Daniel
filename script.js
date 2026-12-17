@@ -385,12 +385,13 @@ btnDeletRecord.addEventListener('click', () => {
 
 });
 const serchInput = document.getElementById('search-input');
+let categoryList = [];
 
 serchInput.addEventListener('input', () => {
     const list = document.getElementById('shop-list');
     list.replaceChildren();
     const text = serchInput.value;
-    const serch = itemsData.filter(item => item.name.toLowerCase().startsWith(text.toLowerCase()));
+    const serch = categoryList.filter(item => item.name.toLowerCase().startsWith(text.toLowerCase()));
     if (serch.length === 0) {
         const p = document.createElement('p');
         p.textContent = "No se ha encontrado el item en la tienda";
@@ -405,13 +406,12 @@ categoryInput.addEventListener('change', () => {
     const list = document.getElementById('shop-list');
     list.replaceChildren();
     const value = categoryInput.value;
-    let serch;
     if (value === "todo") {
-        serch = itemsData;
+        categoryList = itemsData;
     } else {
-        serch = itemsData.filter(item => item.category === value.toLowerCase());
+        categoryList = itemsData.filter(item => item.category === value.toLowerCase());
     }
-    drawList(list, serch, "buy");
+    drawList(list, categoryList, "buy");
 });
 const characterSheet = document.getElementById('character-sheet-button');
 const width = 800;

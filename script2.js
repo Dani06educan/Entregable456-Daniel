@@ -22,4 +22,4 @@ if (data) {
     addLine(`Fecha de creacion: ${new Date(data.createdAt).toLocaleString('es-ES')}`);
 } else {
     addLine('No hay ningun usuario guardado');
-}
+}   
